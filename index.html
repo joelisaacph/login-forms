@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Sign-in Form</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5; /* Light gray background like the image */
+        }
+
+        .main-container {
+            text-align: center;
+            width: 500px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 2.5rem;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: bold;
+            color: #000;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            color: #555;
+            box-sizing: border-box; /* Important for padding */
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+        }
+
+        /* Styling for the large blue button */
+        .submit-btn {
+            width: 100%;
+            background-color: #004acb; /* Deep blue like the image */
+            color: white;
+            border: none;
+            padding: 15px 0;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: capitalize; /* Submit lowercase as in the image */
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #003a9e;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <h1>Student Sign-in Form</h1>
+        
+        <div class="form-container">
+            <form id="signInForm">
+                
+                <div class="form-group">
+                    <label for="firstName">First Name:</label>
+                    <input type="text" id="firstName" placeholder="e.g., John">
+                </div>
+
+                <div class="form-group)
+                    <label for="lastName">Last Name:</label>
+                    <input type="text" id="lastName" placeholder="e.g., Smith">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" placeholder="e.g., [email protected]">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentId">Student ID:</label>
+                    <input type="number" id="studentId" placeholder="5-digit ID (10000-99999)" min="10000" max="99999">
+                </div>
+
+                <button type="submit" class="submit-btn">Submit</button>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Simple form validation logic
+        const form = document.getElementById('signInForm');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevent form from reloading page
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const studentId = document.getElementById('studentId').value;
+
+            // Basic check to see if all fields are filled
+            if (firstName && lastName && email && password && studentId) {
+                // If everything is correct
+                console.log("Sign-in details sent:");
+                console.log("Name: " + firstName + " " + lastName);
+                console.log("Email: " + email);
+                console.log("Student ID: " + studentId);
+                
+                // Show a success message
+                alert("Success! Welcome, " + firstName);
+            } else {
+                // If some field is empty
+                alert("Please fill in all fields.");
+            }
+        });
+    </script>
+</body>
+</html>
